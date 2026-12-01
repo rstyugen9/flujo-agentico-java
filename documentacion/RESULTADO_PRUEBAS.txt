@@ -1,0 +1,35 @@
+[APROBADA] Singleton: siempre devuelve la misma instancia
+[APROBADA] Singleton: conserva los datos de la empresa
+[APROBADA] Prototype: la copia es independiente del original
+[APROBADA] Prototype: clonar() genera un objeto distinto con los mismos datos
+[APROBADA] Factory Method: crea movimiento de entrada
+[APROBADA] Factory Method: crea movimiento de salida
+[APROBADA] Abstract Factory: familia de consola completa
+[APROBADA] Abstract Factory: la familia formal produce otro formato
+[APROBADA] Builder: construye un pedido y calcula el total
+[APROBADA] Builder: rechaza pedidos incompletos
+[AVISO para Almacén] Entrada registrada para Té
+[APROBADA] Caso de uso: la entrada aumenta el inventario
+[AVISO para Eva] Tu pedido F1 fue registrado.
+[APROBADA] Caso de uso: el pedido descuenta el inventario
+[APROBADA] Caso de uso: no se vende más de lo disponible
+[APROBADA] Agente Analista: reconoce pedido y entrada
+[AGENTE ANALISTA] Interpretando solicitud...
+[AGENTE DISEÑADOR] Entrada: Factory Method + Abstract Factory + Singleton
+[AGENTE CONSTRUCTOR] Ejecutando caso de uso...
+[AVISO para Almacén] Entrada registrada para Té
+[AGENTE VALIDADOR] Validando resultado...
+[AGENTE VALIDADOR] Validación correcta.
+[APROBADA] Flujo agéntico: procesa una entrada
+[AGENTE ANALISTA] Interpretando solicitud...
+[AGENTE DISEÑADOR] Pedido: Prototype + Builder + Factory Method + Abstract Factory + Singleton
+[AGENTE CONSTRUCTOR] Ejecutando caso de uso...
+[CORREO a Eva] Estimado/a: Tu pedido F9 fue registrado. Saludos cordiales.
+[AGENTE VALIDADOR] Validando resultado...
+[AGENTE VALIDADOR] Validación correcta.
+[APROBADA] Flujo agéntico: procesa un pedido con la familia formal
+[AGENTE ANALISTA] Interpretando solicitud...
+[AGENTE DISEÑADOR] Entrada: Factory Method + Abstract Factory + Singleton
+[AGENTE CONSTRUCTOR] Ejecutando caso de uso...
+[APROBADA] Flujo agéntico: cantidad no numérica da error claro
+Pruebas aprobadas: 17/17

@@ -1,0 +1,14 @@
+digraph G { rankdir=LR; fontname="DejaVu Sans"; labelloc=t; label="Flujo agéntico: orquestación de los cuatro agentes"; fontsize=18;
+node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=11, fillcolor="#EEF4FF", color="#2563EB"];
+edge [fontname="DejaVu Sans", fontsize=9];
+U [label="Usuario\n(solicitud de texto)", shape=ellipse, fillcolor="#F3F4F6", color="#6B7280"];
+O [label="Orquestador\nAgentes", fillcolor="#1E293B", fontcolor=white, color="#1E293B"];
+A [label="1. Analista\ninterpreta y extrae\nparámetros"];
+D [label="2. Diseñador\nelige caso de uso\ny patrones", fillcolor="#E0F2FE", color="#0284C7"];
+C [label="3. Constructor\nejecuta el\ncaso de uso", fillcolor="#DCFCE7", color="#16A34A"];
+V [label="4. Validador\ncomprueba el\nresultado", fillcolor="#FEF3C7", color="#D97706"];
+CU [label="Casos de uso\n(Entrada / Pedido)\n+ 5 patrones", fillcolor="#EDE9FE", color="#7C3AED"];
+U -> O [label="procesar()"]; O -> A [label="solicitud"]; A -> D [label="PlanCasoUso"]; D -> C [label="estrategia"];
+C -> CU [label="ejecutar()"]; CU -> V [label="comprobante"]; V -> U [label="resultado válido", style=dashed];
+{rank=same; O}
+}

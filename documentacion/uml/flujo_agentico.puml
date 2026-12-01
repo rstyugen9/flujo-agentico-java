@@ -1,0 +1,26 @@
+@startuml
+title Diagrama de secuencia - Flujo agéntico
+actor Usuario
+participant Orquestador
+participant "Agente Analista" as Analista
+participant "Agente Diseñador" as Disenador
+participant "Agente Constructor" as Constructor
+participant "Caso de uso" as Caso
+participant "Agente Validador" as Validador
+Usuario -> Orquestador : procesar(solicitud)
+Orquestador -> Analista : analizar(solicitud)
+Analista --> Orquestador : PlanCasoUso
+Orquestador -> Disenador : disenar(plan)
+Disenador --> Orquestador : estrategia de patrones
+alt plan NO_RECONOCIDO
+  Orquestador --> Usuario : "Formato no reconocido"
+else plan válido
+  Orquestador -> Constructor : construir(plan)
+  Constructor -> Caso : ejecutar(...)
+  Caso --> Constructor : comprobante
+  Constructor --> Orquestador : resultado
+  Orquestador -> Validador : validar(plan, resultado)
+  Validador --> Orquestador : true
+  Orquestador --> Usuario : comprobante
+end
+@enduml

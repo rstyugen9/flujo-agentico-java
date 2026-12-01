@@ -1,0 +1,15 @@
+@startuml
+title Diagrama de casos de uso
+left to right direction
+actor "Encargado de almacén" as Almacen
+actor "Cliente" as Cliente
+rectangle "Sistema de inventario y pedidos" {
+  usecase "Registrar entrada de inventario" as CU1
+  usecase "Registrar pedido de cliente" as CU2
+  usecase "Validar solicitud" as CU3
+}
+Almacen --> CU1
+Cliente --> CU2
+CU1 ..> CU3 : <<include>>
+CU2 ..> CU3 : <<include>>
+@enduml

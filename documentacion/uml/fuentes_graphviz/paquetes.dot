@@ -1,0 +1,10 @@
+digraph G { rankdir=TB; fontname="DejaVu Sans"; labelloc=t; label="Diagrama de paquetes (mx.empresa.flujo)"; fontsize=18; compound=true;
+node [shape=folder, style=filled, fontname="DejaVu Sans", fontsize=11, fillcolor="#EEF4FF", color="#2563EB"];
+Main [shape=box, fillcolor="#1E293B", fontcolor=white];
+agentes; casosuso; modelo;
+subgraph cluster_p { label="patrones"; style=dashed; color="#6B7280"; fontname="DejaVu Sans";
+ singleton [fillcolor="#FEF3C7"]; factorymethod [fillcolor="#E0F2FE"]; abstractfactory [fillcolor="#EDE9FE"]; builder [fillcolor="#DCFCE7"]; prototype [fillcolor="#FCE7F3"]; }
+Main -> agentes; agentes -> casosuso; casosuso -> modelo;
+casosuso -> singleton; casosuso -> factorymethod; casosuso -> abstractfactory; casosuso -> builder;
+modelo -> prototype; builder -> modelo; factorymethod -> modelo;
+}

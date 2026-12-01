@@ -1,0 +1,87 @@
+@startuml
+title Diagrama de clases - Inventario y pedidos (5 patrones creacionales)
+skinparam classAttributeIconSize 0
+
+package "patrones.singleton" {
+  class ConfiguracionSistema <<Singleton>> {
+    - {static} INSTANCIA : ConfiguracionSistema
+    - empresa : String
+    - moneda : String
+    - ConfiguracionSistema()
+    + {static} obtenerInstancia() : ConfiguracionSistema
+  }
+}
+package "patrones.prototype" {
+  interface Prototipo<T> <<Prototype>> {
+    + clonar() : T
+  }
+}
+package "modelo" {
+  class Producto {
+    - codigo : String
+    - nombre : String
+    - precio : double
+    - existencia : int
+    + clonar() : Producto
+    + clonarConExistencia(cantidad) : Producto
+    + aumentarExistencia(cantidad)
+    + disminuirExistencia(cantidad)
+  }
+  class Pedido <<record>> {
+    folio, cliente, producto, cantidad
+    + total() : double
+  }
+  class MovimientoInventario <<record>> {
+    tipo, codigo, cantidad, descripcion
+  }
+}
+package "patrones.builder" {
+  class PedidoBuilder <<Builder>> {
+    + conFolio(folio) : PedidoBuilder
+    + paraCliente(cliente) : PedidoBuilder
+    + conProducto(producto) : PedidoBuilder
+    + conCantidad(cantidad) : PedidoBuilder
+    + construir() : Pedido
+  }
+}
+package "patrones.factorymethod" {
+  abstract class FabricaMovimiento <<Factory Method>> {
+    + {abstract} crear(codigo, cantidad, descripcion) : MovimientoInventario
+  }
+  class FabricaEntrada
+  class FabricaSalida
+}
+package "patrones.abstractfactory" {
+  interface FabricaServicios <<Abstract Factory>> {
+    + crearNotificador() : Notificador
+    + crearGeneradorComprobante() : GeneradorComprobante
+  }
+  class FabricaServiciosConsola
+  class FabricaServiciosFormal
+  interface Notificador { + enviar(destinatario, mensaje) }
+  interface GeneradorComprobante { + generar(titulo, detalle) : String }
+}
+package "casosuso" {
+  class RegistrarEntradaInventario { + ejecutar(producto, cantidad) : String }
+  class RegistrarPedidoCliente { + ejecutar(folio, cliente, base, cantidad) : String }
+}
+
+Producto ..|> Prototipo
+FabricaEntrada --|> FabricaMovimiento
+FabricaSalida --|> FabricaMovimiento
+FabricaMovimiento ..> MovimientoInventario : crea
+FabricaServiciosConsola ..|> FabricaServicios
+FabricaServiciosFormal ..|> FabricaServicios
+FabricaServicios ..> Notificador : crea
+FabricaServicios ..> GeneradorComprobante : crea
+PedidoBuilder ..> Pedido : construye
+Pedido --> Producto
+RegistrarEntradaInventario ..> ConfiguracionSistema
+RegistrarEntradaInventario ..> FabricaEntrada
+RegistrarEntradaInventario --> FabricaServicios
+RegistrarPedidoCliente ..> ConfiguracionSistema
+RegistrarPedidoCliente ..> PedidoBuilder
+RegistrarPedidoCliente ..> Producto : clona
+RegistrarPedidoCliente ..> FabricaSalida
+RegistrarPedidoCliente --> FabricaServicios
+@enduml

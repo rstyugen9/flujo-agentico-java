@@ -1,0 +1,41 @@
+SISTEMA DE INVENTARIO Y PEDIDOS
+Producto inicial: P001 - Arroz de 1 kg | $25.50 | Existencia: 20
+Ejemplos de solicitud:
+ entrada|P001|10|Compra a proveedor
+ pedido|PED-001|Ana Lopez|P001|2
+Escribe salir para terminar.
+
+Solicitud: [AGENTE ANALISTA] Interpretando solicitud...
+[AGENTE DISEÑADOR] Entrada: Factory Method + Abstract Factory + Singleton
+[AGENTE CONSTRUCTOR] Ejecutando caso de uso...
+[AVISO para Almacén] Entrada registrada para Arroz de 1 kg
+[AGENTE VALIDADOR] Validando resultado...
+[AGENTE VALIDADOR] Validación correcta.
+=== Abarrotes La Esquina - Entrada ===
+ENTRADA | Producto: P001 | Cantidad: 10 | Recepción de mercancía
+Existencia actual: 30
+Existencia actual: 30
+
+Solicitud: [AGENTE ANALISTA] Interpretando solicitud...
+[AGENTE DISEÑADOR] Pedido: Prototype + Builder + Factory Method + Abstract Factory + Singleton
+[AGENTE CONSTRUCTOR] Ejecutando caso de uso...
+[AVISO para Ana Lopez] Tu pedido PED-001 fue registrado.
+[AGENTE VALIDADOR] Validando resultado...
+[AGENTE VALIDADOR] Validación correcta.
+=== Abarrotes La Esquina - Comprobante de pedido ===
+Pedido PED-001 | Cliente: Ana Lopez | Producto: Arroz de 1 kg | Cantidad: 2 | Total: $51.00 (MXN)
+SALIDA | Producto: P001 | Cantidad: 2 | Salida por pedido PED-001
+Existencia restante: 28
+Existencia actual: 28
+
+Solicitud: [AGENTE ANALISTA] Interpretando solicitud...
+[AGENTE DISEÑADOR] Pedido: Prototype + Builder + Factory Method + Abstract Factory + Singleton
+[AGENTE CONSTRUCTOR] Ejecutando caso de uso...
+No se pudo completar: No hay existencias suficientes.
+
+Solicitud: [AGENTE ANALISTA] Interpretando solicitud...
+[AGENTE DISEÑADOR] Solicitud no reconocida
+Formato no reconocido. Consulta el README.
+Existencia actual: 28
+
+Solicitud: 

@@ -1,0 +1,26 @@
+@startuml
+title Diagrama de paquetes
+package "mx.empresa.flujo" {
+  [Main]
+  package agentes
+  package casosuso
+  package modelo
+  package "patrones" {
+    package singleton
+    package factorymethod
+    package abstractfactory
+    package builder
+    package prototype
+  }
+}
+Main --> agentes
+agentes --> casosuso
+casosuso --> modelo
+casosuso --> singleton
+casosuso --> factorymethod
+casosuso --> abstractfactory
+casosuso --> builder
+modelo --> prototype
+builder --> modelo
+factorymethod --> modelo
+@enduml
